@@ -1,0 +1,478 @@
+@import url("https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700&display=fallback");
+@import '@fortawesome/fontawesome-free/css/all.min.css';
+
+@import 'admin-lte/dist/css/adminlte.min.css';
+
+/* [FIX SELECT2 UI] Import CSS Select2 + Tema Bootstrap 4 */
+@import 'select2/dist/css/select2.min.css';
+@import '@ttskch/select2-bootstrap4-theme/dist/select2-bootstrap4.min.css';
+
+/* Import CSS DataTables Versi 1.13 */
+@import 'datatables.net-bs4/css/dataTables.bootstrap4.min.css';
+@import 'datatables.net-responsive-bs4/css/responsive.bootstrap4.min.css';
+
+/* Fix Padding Search Box & Pagination di AdminLTE */
+.dataTables_wrapper .dataTables_filter {
+    float: right;
+    text-align: right;
+}
+.dataTables_wrapper .dataTables_paginate {
+    float: right;
+    text-align: right;
+    margin-top: 10px;
+}
+/* =========================================
+   CUSTOM RADIO CARD STYLE (Jadwal Pelajaran)
+   ========================================= */
+
+/* Sembunyikan Radio Button Asli */
+.slot-radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Style Dasar Kartu */
+.slot-card {
+    display: block;
+    padding: 15px;
+    border: 2px solid #e9ecef;
+    border-radius: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    background-color: #fff;
+    height: 100%;
+    /* Agar teks di dalamnya rapi */
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Efek Hover */
+.slot-card:hover {
+    border-color: #007bff;
+    background-color: #f8f9fa;
+}
+
+/* Saat Dipilih (Checked) */
+.slot-radio:checked + .slot-card {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: white !important;
+    box-shadow: 0 4px 6px rgba(0,123,255,0.3);
+}
+
+/* Teks Badge Jam di dalam Card */
+.slot-card .badge {
+    font-size: 0.9rem;
+    padding: 5px 10px;
+    margin-top: 5px;
+    display: inline-block;
+}
+
+/* Ubah warna badge saat card aktif agar tetap kontras */
+.slot-radio:checked + .slot-card .badge {
+    background-color: rgba(255,255,255,0.2);
+    color: white;
+    border: 1px solid transparent;
+}
+
+/* Saat Disabled (Bentrok) */
+.slot-radio:disabled + .slot-card {
+    background-color: #e9ecef;
+    border-color: #dee2e6;
+    color: #6c757d !important;
+    cursor: not-allowed;
+    opacity: 0.7;
+    text-decoration: line-through;
+}
+/* =========================================
+   1. DASHBOARD MODERN STYLES
+   ========================================= */
+.stat-card {
+    border: none;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    transition: transform 0.2s;
+    overflow: hidden;
+    position: relative;
+    background: white; /* Fallback */
+}
+.stat-card:hover { transform: translateY(-5px); }
+
+.stat-icon {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 3.5rem;
+    opacity: 0.2;
+}
+
+.stat-number { font-size: 2.5rem; font-weight: 700; margin-bottom: 0; line-height: 1.2; }
+.stat-label { font-size: 0.9rem; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
+.stat-link { color: inherit; text-decoration: none; display: block; margin-top: 10px; font-size: 0.85rem; opacity: 0.8; }
+.stat-link:hover { text-decoration: underline; opacity: 1; }
+
+.profile-header-img {
+    width: 130px; height: 130px; 
+    object-fit: contain; 
+    border: 4px solid white; 
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    border-radius: 50%;
+    background: white;
+}
+
+/* Warna Gradient Khusus Card Dashboard */
+.card-soft-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+.card-soft-success { background: linear-gradient(135deg, #84fab0 0%, #8fd3f4 100%); color: #2d3748; }
+.card-soft-warning { background: linear-gradient(135deg, #fccb90 0%, #d57eeb 100%); color: white; }
+.card-soft-danger  { background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); color: white; }
+
+
+/* =========================================
+   2. GLOBAL BUTTON OVERRIDES (MODERN UI)
+   ========================================= */
+/* Base Button Style - Memberi efek bayangan & transisi */
+.btn {
+    border: none;
+    border-radius: 50px; /* Membuat tombol jadi bulat (Pill Shape) */
+    padding: 0.4rem 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-2px); /* Efek melayang saat hover */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+}
+
+/* Override Btn Primary (Biru-Ungu) */
+.btn-primary, .btn-primary:hover, .btn-primary:active, .btn-primary:focus {
+    background-image: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white !important;
+}
+
+/* Override Btn Success (Hijau Lembut) */
+.btn-success, .btn-success:hover, .btn-success:active, .btn-success:focus {
+    background-image: linear-gradient(135deg, #23cba7 0%, #2ebf91 100%) !important; /* Hijau Modern */
+    color: white !important;
+}
+
+/* Override Btn Warning (Orange-Pink) - Teks Putih agar kontras */
+.btn-warning, .btn-warning:hover, .btn-warning:active, .btn-warning:focus {
+    background-image: linear-gradient(135deg, #fccb90 0%, #d57eeb 100%) !important;
+    color: white !important;
+}
+
+/* Override Btn Danger (Merah-Pink) */
+.btn-danger, .btn-danger:hover, .btn-danger:active, .btn-danger:focus {
+    background-image: linear-gradient(135deg, #fa709a 0%, #fe5196 100%) !important;
+    color: white !important;
+}
+
+/* Override Btn Info (Biru Muda) */
+.btn-info, .btn-info:hover, .btn-info:active, .btn-info:focus {
+    background-image: linear-gradient(135deg, #36d1dc 0%, #5b86e5 100%) !important;
+    color: white !important;
+}
+/* =========================================
+   GLOBAL CARD STYLING OVERRIDES
+   Mengubah tampilan kaku AdminLTE menjadi Soft Modern UI
+   ========================================= */
+
+/* 1. Mempercantik Bentuk Dasar Card */
+.card {
+    border: none !important; /* Hilangkan garis border tipis */
+    border-radius: 15px !important; /* Sudut lebih tumpul (rounded) */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05) !important; /* Bayangan lebih halus */
+    overflow: hidden; /* Pastikan header mengikuti lekukan radius */
+    transition: all 0.3s ease;
+}
+
+/* Efek Hover Halus pada Card */
+.card:hover {
+    transform: none !important; /* Kunci posisi */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05) !important;
+}
+
+/* 2. Override Warna Header - PRIMARY (Biru-Ungu) */
+.card-primary:not(.card-outline) > .card-header {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    color: white;
+    border-bottom: none;
+}
+
+/* 3. Override Warna Header - INFO (Biru Langit) */
+.card-info:not(.card-outline) > .card-header {
+    background: linear-gradient(135deg, #36d1dc 0%, #5b86e5 100%) !important;
+    color: white;
+    border-bottom: none;
+}
+
+/* 4. Override Warna Header - SUCCESS (Hijau Mint) */
+.card-success:not(.card-outline) > .card-header {
+    background: linear-gradient(135deg, #23cba7 0%, #2ebf91 100%) !important;
+    color: white;
+    border-bottom: none;
+}
+
+/* 5. Override Warna Header - WARNING (Orange-Pink) */
+.card-warning:not(.card-outline) > .card-header {
+    background: linear-gradient(135deg, #fccb90 0%, #d57eeb 100%) !important;
+    color: white;
+    border-bottom: none;
+}
+
+/* 6. Override Warna Header - DANGER (Merah-Pink) */
+.card-danger:not(.card-outline) > .card-header {
+    background: linear-gradient(135deg, #fa709a 0%, #fe5196 100%) !important;
+    color: white;
+    border-bottom: none;
+}
+
+/* 7. Override Warna Header - SECONDARY (Abu-abu Elegan) */
+.card-secondary:not(.card-outline) > .card-header {
+    background: linear-gradient(135deg, #7f8c8d 0%, #95a5a6 100%) !important;
+    color: white;
+    border-bottom: none;
+}
+
+/* 8. Penyesuaian Tombol di Header (Minimize/Close) */
+.card-header .btn-tool {
+    color: rgba(255,255,255,0.8) !important;
+}
+.card-header .btn-tool:hover {
+    color: #fff !important;
+    background-color: rgba(255,255,255,0.2);
+    border-radius: 50%;
+}
+
+/* 9. Penyesuaian Card Title */
+.card-title {
+    font-weight: 600 !important;
+    letter-spacing: 0.5px;
+    font-size: 1.1rem;
+}
+/* Custom Checkbox Card untuk Mapel */
+.subject-checkbox {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.subject-card {
+    display: block;
+    padding: 10px 15px;
+    border: 1px solid #dee2e6;
+    border-radius: 50px; /* Bulat lonjong (Pill) */
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background-color: #f8f9fa;
+    color: #495057;
+    font-size: 0.9rem;
+    margin-bottom: 0;
+}
+
+.subject-card:hover {
+    background-color: #e2e6ea;
+}
+
+/* Saat Dipilih (Checked) */
+.subject-checkbox:checked + .subject-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); /* Warna Primary Kita */
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 4px 10px rgba(118, 75, 162, 0.4);
+    font-weight: 600;
+}
+/* =========================================
+   3. MODERN ALERT STYLES
+   Override notifikasi bawaan Bootstrap
+   ========================================= */
+
+.alert {
+    border: none !important;
+    border-radius: 10px !important; /* Sudut tumpul */
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1) !important; /* Bayangan halus */
+    color: white !important; /* Teks selalu putih */
+    padding: 1rem 1.5rem;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+}
+
+/* Alert Heading (Judul) */
+.alert h5 {
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Tombol Close (x) */
+.alert .close {
+    color: white !important;
+    text-shadow: none;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+.alert .close:hover {
+    opacity: 1;
+}
+
+/* --- VARIASI WARNA GRADIENT --- */
+
+/* Success (Hijau Modern) */
+.alert-success {
+    background: linear-gradient(135deg, #23cba7 0%, #2ebf91 100%) !important;
+}
+
+/* Danger (Merah Pink) */
+.alert-danger {
+    background: linear-gradient(135deg, #fa709a 0%, #fe5196 100%) !important;
+}
+
+/* Warning (Orange - Teks Putih) */
+.alert-warning {
+    background: linear-gradient(135deg, #fccb90 0%, #d57eeb 100%) !important;
+    color: white !important;
+}
+
+/* Info (Biru Langit) */
+.alert-info {
+    background: linear-gradient(135deg, #36d1dc 0%, #5b86e5 100%) !important;
+}
+
+/* Primary (Biru Ungu) */
+.alert-primary {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+}
+/* Jika card memiliki class .card-outline, maka tombol header warnanya Abu-abu */
+.card.card-outline .card-header .btn-tool {
+    color: rgba(0,0,0,0.5) !important; /* Warna asli AdminLTE (Abu-abu) */
+}
+
+/* Efek Hover untuk Card Outline */
+.card.card-outline .card-header .btn-tool:hover {
+    color: #333 !important; /* Hitam saat hover */
+    background-color: rgba(0,0,0,0.1); /* Background abu tipis */
+}
+/* =========================================
+   FILTER CARD STYLES (Pill Shape)
+   ========================================= */
+
+/* Sembunyikan Radio Asli */
+.filter-radio {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Style Dasar Card/Pill */
+.filter-card {
+    display: inline-block;
+    padding: 8px 20px;
+    margin: 0 5px 10px 0;
+    border: 1px solid #dee2e6;
+    border-radius: 50px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background-color: #fff;
+    color: #555;
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+/* Hover Effect */
+.filter-card:hover {
+    background-color: #f0f0f0;
+    border-color: #adb5bd;
+}
+
+/* [PERBAIKAN] Saat Dipilih (Checked) - Tambahkan !important */
+.filter-radio:checked + .filter-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important; /* Warna Primary */
+    border-color: transparent !important;
+    color: #ffffff !important; /* TEKS PUTIH (DIPAKSA) */
+    box-shadow: 0 4px 10px rgba(118, 75, 162, 0.4) !important;
+    font-weight: 600;
+}
+/* =========================================
+   4. MODERN COLOR PALETTE OVERRIDES
+   Menimpa warna standar Bootstrap/AdminLTE
+   agar sesuai tema Soft UI (App.css)
+   ========================================= */
+
+:root {
+    /* Palet Warna Modern Absensat */
+    --soft-primary: #667eea;  /* Biru Ungu */
+    --soft-secondary: #95a5a6;/* Abu Elegan */
+    --soft-success: #23cba7;  /* Hijau Mint */
+    --soft-info: #36d1dc;     /* Biru Langit */
+    --soft-warning: #fccb90;  /* Orange Pastel */
+    --soft-danger: #fa709a;   /* Pink Merah */
+    --soft-dark: #2d3436;
+    --soft-light: #f8f9fa;
+}
+
+/* --- BACKGROUNDS (bg-*) --- */
+.bg-primary { background-color: var(--soft-primary) !important; color: #fff !important; }
+.bg-secondary { background-color: var(--soft-secondary) !important; color: #fff !important; }
+.bg-success { background-color: var(--soft-success) !important; color: #fff !important; }
+.bg-info { background-color: var(--soft-info) !important; color: #fff !important; }
+.bg-warning { background-color: var(--soft-warning) !important; color: #fff !important; }
+.bg-danger { background-color: var(--soft-danger) !important; color: #fff !important; }
+
+/* --- BADGES (badge-*) --- */
+.badge {
+    border-radius: 6px !important; /* Sedikit rounded */
+    padding: 0.4em 0.8em !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.badge-primary { background-color: var(--soft-primary) !important; color: white !important; }
+.badge-secondary { background-color: var(--soft-secondary) !important; color: white !important; }
+.badge-success { background-color: var(--soft-success) !important; color: white !important; }
+.badge-info { background-color: var(--soft-info) !important; color: white !important; }
+.badge-warning { background-color: var(--soft-warning) !important; color: #fff !important; /* Teks putih agar kontras */ }
+.badge-danger { background-color: var(--soft-danger) !important; color: white !important; }
+
+/* --- TEXT COLORS (text-*) --- */
+.text-primary { color: var(--soft-primary) !important; }
+.text-success { color: var(--soft-success) !important; }
+.text-info { color: var(--soft-info) !important; }
+.text-warning { color: #d57eeb !important; /* Sedikit lebih gelap untuk teks */ }
+.text-danger { color: var(--soft-danger) !important; }
+
+/* =========================================
+   5. SIDEBAR ACTIVE STATE OVERRIDE
+   Mengubah warna biru standar AdminLTE menjadi Gradient
+   ========================================= */
+
+/* Target spesifik untuk Sidebar Light - Link Aktif */
+.sidebar-light-primary .nav-sidebar > .nav-item > .nav-link.active {
+    /* Gunakan Gradient Utama Kita */
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+    
+    /* Pastikan teks putih */
+    color: #ffffff !important;
+    
+    /* Hilangkan border bawaan AdminLTE (jika ada) */
+    border: none !important;
+    
+    /* Tambahkan Shadow agar terlihat "Pop-up" / Modern */
+    box-shadow: 0 4px 10px rgba(118, 75, 162, 0.4) !important;
+}
+
+/* Opsional: Efek Hover pada menu yang TIDAK aktif agar lebih soft */
+.sidebar-light-primary .nav-sidebar > .nav-item > .nav-link:not(.active):hover {
+    background-color: rgba(102, 126, 234, 0.1) !important; /* Warna primary transparan */
+    color: #764ba2 !important; /* Warna teks ungu */
+}
